@@ -1,0 +1,56 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1080; /* maior que o z-index do sidebar */
+}
+
+.footer {
+    background-color: #f8f9fa;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+.footer p {
+    margin: 0;
+    color: #6c757d;
+}
+
+:root {
+    --navbar-height: 56px; /* ajuste se sua navbar tiver altura diferente */
+}
+
+/* Garanter que a navbar fique sempre acima do sidebar */
+.navbar {
+  position: relative;
+  z-index: 1080; /* maior que o z-index do sidebar */
+}
+
+
+@media (max-width: 991.98px) {
+  .main-content {
+    margin-left: 0 !important;
+  }
+}
+
+/* Desktop: conteúdo deslocado para a direita para abrir espaço do sidebar */
+@media (min-width: 992px) {
+  .main-content {
+    margin-left: var(--sidebar-width);
+    transition: margin-left .15s ease-in-out;
+  }
+}
+
+/* garantir que conteúdo fique acima do fundo mas abaixo do sidebar quando aberto */
+.main-content {
+  position: relative;
+  z-index: 1;
+}
