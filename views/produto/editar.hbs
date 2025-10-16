@@ -1,0 +1,79 @@
+<section class="vh-100 d-flex align-items-center bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+          <div class="card-body p-4">
+            <div class="text-center mb-4">
+              <h4 class="card-title mb-0">Editar Produto</h4>
+              <p class="text-muted small">Atualize os dados do produto</p>
+            </div>
+
+            {{#if mensagem}}
+              <div class="alert alert-warning" role="alert">{{{mensagem}}}</div>
+            {{/if}}
+
+            {{#if produto}}
+              <form action="/produto/editar/{{produto.id}}" method="POST" enctype="multipart/form-data" novalidate>
+                <div class="mb-3">
+                  <label for="nome" class="form-label">Nome</label>
+                  <input type="text" class="form-control" id="nome" name="nome" value="{{produto.nome}}" required>
+                </div>
+
+                <div class="mb-3">
+                  <label for="descricao" class="form-label">Descrição</label>
+                  <textarea class="form-control" id="descricao" name="descricao" rows="3" required>{{produto.descricao}}</textarea>
+                </div>
+
+                <div class="row">
+                  <div class="col mb-3">
+                    <label for="quantidade" class="form-label">Quantidade</label>
+                    <input type="number" class="form-control" id="quantidade" name="quantidade" value="{{produto.quantidade}}" min="0" required>
+                  </div>
+                  <div class="col mb-3">
+                    <label for="valor" class="form-label">Valor (R$)</label>
+                    <input type="number" step="0.01" class="form-control" id="valor" name="valor" value="{{produto.valor}}" min="0" required>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="fornecedor" class="form-label">Fornecedor</label>
+                  <select class="form-select" id="fornecedor" name="fornecedor" required>
+                    <option value="" disabled>Selecione o fornecedor</option>
+                    {{#each fornecedores}}
+                      <option value="{{this.id}}" {{#if (eq this.id ../produto.fornecedor)}}selected{{/if}}>{{this.nome}}</option>
+                    {{/each}}
+                  </select>
+                 </div>
+
+                <div class="mb-3">
+                  <label for="imagem" class="form-label">Imagem (substituir)</label>
+                  <input class="form-control" type="file" id="imagem" name="imagem" accept="image/*">
+                  {{#if produto.imagem}}
+                    <small class="text-muted">Imagem atual: {{produto.imagem}}</small>
+                  {{/if}}
+                </div>
+
+                <div class="d-flex justify-content-between">
+                  <a href="/produto/produtos" class="btn btn-outline-secondary">Cancelar</a>
+                  <div>
+                    <button type="submit" class="btn btn-primary">Salvar alterações</button>
+                  </div>
+                </div>
+              </form>
+            {{else}}
+              <div class="alert alert-danger">Produto não encontrado.</div>
+              <div class="text-center">
+                <a href="/produto/produtos" class="btn btn-outline-primary">Voltar</a>
+              </div>
+            {{/if}}
+          </div>
+        </div>
+
+        <div class="text-center mt-3">
+          <small class="text-muted">Mercado API &copy; 2025</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,68 @@
+<section class="py-5 bg-light min-vh-10">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h3 class="mb-0">Vendas</h3>
+        <small class="text-muted">Lista de vendas e filtros</small>
+      </div>
+      <div>
+        <a href="/venda/cadastrar" class="btn btn-primary">Registrar venda</a>
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <form action="/venda/periodo" method="POST" class="row g-2 align-items-end">
+          <div class="col-auto">
+            <label class="form-label">Filtrar período</label>
+            <select name="periodo" class="form-select">
+              <option value="dia">Hoje</option>
+              <option value="mes">Mês</option>
+              <option value="ano">Ano</option>
+            </select>
+          </div>
+          <div class="col-auto">
+            <button class="btn btn-outline-secondary">Filtrar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    {{#if vendas}}
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Data</th>
+              <th>Cliente</th>
+              <th>Produto</th>
+              <th>Quantidade</th>
+              <th>Total (R$)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each vendas}}
+              <tr>
+                <td>{{this.id}}</td>
+                <td>{{this.data_formatada}}</td>
+                <td>{{this.cliente_nome}}</td>
+                <td>{{this.produto_nome}}</td>
+                <td>{{this.quantidade}}</td>
+                <td>R$ {{this.preco_total}}</td>
+                <td>
+                    <form action="/venda/deletar/{{this.id}}" method="POST" class="d-inline" onsubmit="return confirm('Confirma exclusão da venda?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Deletar</button>
+                  </form>
+                </td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    {{else}}
+      <div class="alert alert-info">Nenhuma venda encontrada.</div>
+    {{/if}}
+
+  </div>
+</section>

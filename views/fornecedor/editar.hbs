@@ -1,0 +1,55 @@
+<section class="vh-100 d-flex align-items-center bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+          <div class="card-body p-4">
+            <div class="text-center mb-4">
+              <h4 class="card-title mb-0">Editar Fornecedor</h4>
+              <p class="text-muted small">Atualize os dados do fornecedor</p>
+            </div>
+
+            {{#if mensagem}}
+              <div class="alert alert-warning" role="alert">{{{mensagem}}}</div>
+            {{/if}}
+
+            {{#if fornecedor}}
+              <form action="/fornecedor/editar/{{fornecedor.id}}" method="POST" novalidate>
+                <div class="mb-3">
+                  <label for="nome" class="form-label">Nome</label>
+                  <input type="text" class="form-control" id="nome" name="nome" value="{{fornecedor.nome}}" required>
+                </div>
+
+                <div class="mb-3">
+                  <label for="contato" class="form-label">Contato</label>
+                  <input type="text" class="form-control" id="contato" name="contato" value="{{fornecedor.contato}}" required>
+                </div>
+
+                <div class="mb-3">
+                  <label for="endereco" class="form-label">Endereço</label>
+                  <textarea class="form-control" id="endereco" name="endereco" rows="3" required>{{fornecedor.endereco}}</textarea>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                  <a href="/fornecedor/fornecedores" class="btn btn-outline-secondary">Cancelar</a>
+                  <div>
+                    <button type="submit" class="btn btn-primary">Salvar alterações</button>
+                  </div>
+                </div>
+              </form>
+            {{else}}
+              <div class="alert alert-danger">Fornecedor não encontrado.</div>
+              <div class="text-center">
+                <a href="/fornecedor/fornecedores" class="btn btn-outline-primary">Voltar</a>
+              </div>
+            {{/if}}
+          </div>
+        </div>
+
+        <div class="text-center mt-3">
+          <small class="text-muted">Mercado API &copy; 2025</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,176 @@
+{{>sidebar}}
+
+<main class="main-content" role="main">
+  <div class="container">
+    <!-- Header e Breadcrumb -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      {{#if (eq pagina 'dashboard')}}
+      <div>
+        <h2 class="mb-0">Dashboard</h2>
+        <small class="text-muted">Bem-vindo, {{usuario.nome}}</small>
+      </div>
+      {{/if}}
+    </div>
+
+    <!-- Mensagem (flash) -->
+    {{#if hasMensagem}}
+      <div class="alert alert-warning" role="alert">
+        {{{mensagem}}}
+      </div>
+    {{/if}}
+    {{#if mensagem}}
+      <div class="alert alert-info" role="alert">
+        {{{mensagem}}}
+      </div>
+    {{/if}}
+
+    {{#if (eq pagina 'dashboard')}}
+    <!-- Cards de contagem -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <div class="card-body text-center">
+            <div class="fs-4 text-muted">📦</div>
+            <h6 class="card-subtitle mb-2 text-muted">Produtos</h6>
+            <h3 class="card-title">{{#if counts.produtos}}{{counts.produtos}}{{else}}-{{/if}}</h3>
+            <a href="/produto/produtos" class="stretched-link small">Gerenciar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <div class="card-body text-center">
+            <div class="fs-4 text-muted">👥</div>
+            <h6 class="card-subtitle mb-2 text-muted">Clientes</h6>
+            <h3 class="card-title">{{#if counts.clientes}}{{counts.clientes}}{{else}}-{{/if}}</h3>
+            <a href="/cliente/clientes" class="stretched-link small">Gerenciar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <div class="card-body text-center">
+            <div class="fs-4 text-muted">🏭</div>
+            <h6 class="card-subtitle mb-2 text-muted">Fornecedores</h6>
+            <h3 class="card-title">{{#if counts.fornecedores}}{{counts.fornecedores}}{{else}}-{{/if}}</h3>
+            <a href="/fornecedor/fornecedores" class="stretched-link small">Gerenciar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <div class="card-body text-center">
+            <div class="fs-4 text-muted">💸</div>
+            <h6 class="card-subtitle mb-2 text-muted">Vendas</h6>
+            <h3 class="card-title">{{#if counts.vendas}}{{counts.vendas}}{{else}}-{{/if}}</h3>
+            <a href="/venda/vendas" class="stretched-link small">Ver vendas</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100">
+          <div class="card-body text-center">
+            <div class="fs-4 text-muted">🔒</div>
+            <h6 class="card-subtitle mb-2 text-muted">Usuários</h6>
+            <h3 class="card-title">{{#if counts.usuarios}}{{counts.usuarios}}{{else}}-{{/if}}</h3>
+            <!-- não existe um router /usuario montado; ajuste conforme criar uma rota específica -->
+            <a href="/dashboard" class="stretched-link small">Gerenciar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {{/if}}
+
+    {{#if (eq pagina 'fornecedores')}}
+      {{> fornecedor/fornecedores fornecedor=fornecedor}}
+    {{/if}}
+
+    {{#if (eq pagina 'clientes')}}
+      {{> cliente/clientes cliente=cliente}}
+    {{/if}}
+
+    {{#if (eq pagina 'produtos')}}
+      {{> produto/produtos produto=produto}}
+    {{/if}}
+
+    {{#if (eq pagina 'vendas')}}
+      {{> vendas/vendas venda=venda}}
+    {{/if}}
+    
+    <!-- Ações rápidas e Vendas recentes -->
+    <div class="row g-3">
+      <div class="col-12 col-lg-4">
+        <div class="card mb-3">
+          <div class="card-body">
+            <h5 class="card-title">Ações rápidas</h5>
+            <div class="d-flex flex-column gap-2">
+              <a href="/produto/cadastrar" class="btn btn-primary">Novo produto</a>
+              <a href="/cliente/cadastrar" class="btn btn-outline-primary">Novo cliente</a>
+              <a href="/fornecedor/cadastrar" class="btn btn-outline-primary">Novo fornecedor</a>
+              <a href="/venda/cadastrar" class="btn btn-success">Registrar venda</a>
+               {{#if usuario.is_admin}}
+                 <a href="/usuario/cadastrar" class="btn btn-outline-dark">Cadastrar usuário</a>
+               {{/if}}
+             </div>
+           </div>
+         </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h6 class="card-title">Busca rápida</h6>
+            <form action="/" method="GET" class="d-flex gap-2">
+              <input type="search" name="q" class="form-control" placeholder="Pesquisar produto, cliente ...">
+              <button class="btn btn-secondary">Buscar</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-8">
+        <div class="card">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="card-title mb-0">Vendas recentes</h5>
+              <a href="/venda/vendas" class="small">Ver todas</a>
+            </div>
+
+            {{#if recentVendas}}
+              <div class="table-responsive">
+                <table class="table table-sm table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Data</th>
+                      <th>Cliente</th>
+                      <th>Total</th>
+                      <th>Itens</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {{#each recentVendas}}
+                      <tr>
+                        <td>{{this.id}}</td>
+                        <td>{{this.data_formatada}}</td>
+                        <td>{{this.cliente_nome}}</td>
+                        <td>R$ {{this.preco_total}}</td>
+                        <td>{{this.quantidade}}</td>
+                      </tr>
+                    {{/each}}
+                  </tbody>
+                </table>
+              </div>
+            {{else}}
+              <p class="mb-0 text-muted">Nenhuma venda recente encontrada. <a href="/venda/realizar">Registre uma venda</a> ou veja todas em <a href="/vendas">Vendas</a>.</p>
+            {{/if}}
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

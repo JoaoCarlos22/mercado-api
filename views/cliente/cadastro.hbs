@@ -1,0 +1,49 @@
+<section class="vh-100 d-flex align-items-center bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+          <div class="card-body p-4">
+            <div class="text-center mb-4">
+              <h4 class="card-title mb-0">Cadastro de Cliente</h4>
+              <p class="text-muted small">Adicione um novo cliente ao sistema</p>
+            </div>
+
+            {{#if mensagem}}
+              <div class="alert alert-warning" role="alert">{{{mensagem}}}</div>
+            {{/if}}
+
+            <form action="/cliente/cadastrar" method="POST" novalidate>
+              <div class="mb-3">
+                <label for="nome" class="form-label">Nome</label>
+                <input type="text" class="form-control" id="nome" name="nome" placeholder="Nome do cliente" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="cliente@exemplo.com" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="telefone" class="form-label">Telefone</label>
+                <input type="text" class="form-control" id="telefone" name="telefone" placeholder="Telefone" required>
+              </div>
+
+              <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-primary">Cadastrar Cliente</button>
+              </div>
+
+              <div class="text-center">
+                <a href="/cliente/clientes" class="small">Voltar à lista de clientes</a>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="text-center mt-3">
+          <small class="text-muted">Mercado API &copy; 2025</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+<section class="py-5 bg-light min-vh-100">
+  <div class="container">
+    {{#if cliente}}
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8">
+          <div class="card shadow-sm mb-3">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                  <h4 class="mb-0">{{cliente.nome}}</h4>
+                  <small class="text-muted">Cliente</small>
+                </div>
+                <div class="text-end">
+                  <a href="/cliente/editar/{{cliente.id}}" class="btn btn-sm btn-outline-primary me-2">Editar</a>
+                  <form action="/cliente/deletar/{{cliente.id}}" method="POST" class="d-inline" onsubmit="return confirm('Confirma exclusão do cliente?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Excluir</button>
+                  </form>
+                </div>
+              </div>
+
+              <dl class="row">
+                <dt class="col-sm-3">Email</dt>
+                <dd class="col-sm-9">{{cliente.email}}</dd>
+
+                <dt class="col-sm-3">Telefone</dt>
+                <dd class="col-sm-9">{{cliente.telefone}}</dd>
+              </dl>
+
+              <a href="/cliente/clientes" class="btn btn-outline-secondary btn-sm">Voltar à lista</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {{else}}
+      <div class="alert alert-warning">Cliente não encontrado.</div>
+      <a href="/cliente/clientes" class="btn btn-outline-primary btn-sm">Voltar</a>
+    {{/if}}
+  </div>
+</section>

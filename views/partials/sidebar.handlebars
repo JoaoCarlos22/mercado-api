@@ -1,0 +1,81 @@
+<div class="d-flex">
+    <nav id="app-sidebar" class="sidebar bg-light">
+
+        <ul class="nav flex-column px-2">
+            <li class="nav-item">
+                <a class="nav-link" href="/dashboard"><i class="fas fa-home me-2"></i> Dashboard</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/produto/produtos"><i class="fas fa-box me-2"></i> Produtos</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/cliente/clientes"><i class="fas fa-users me-2"></i> Clientes</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/fornecedor/fornecedores"><i class="fas fa-truck me-2"></i> Fornecedores</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/venda/vendas"><i class="fas fa-shopping-cart me-2"></i> Vendas</a>
+            </li>
+            <li class="nav-item mt-3">
+                <a class="nav-link" href="/usuario/editar"><i class="fas fa-user-circle me-2"></i> Perfil</a>
+            </li>
+            <li class="nav-item mt-auto">
+                <a class="nav-link text-danger" href="/logout"><i class="fas fa-sign-out-alt me-2"></i> Sair</a>
+            </li>
+        </ul>
+    </nav>
+</div>
+
+<style>
+    :root { --sidebar-width: 240px; --navbar-height: 56px; }
+
+    /* Sidebar base */
+    .sidebar {
+        width: var(--sidebar-width);
+        position: fixed;
+        top: 0; /* ajustado abaixo pelo padding-top no body/layout se houver navbar fixa */
+        left: 0;
+        bottom: 0;
+        padding-top: 1rem;
+        overflow-y: auto;
+        background: #f7f7f7;
+        border-right: 1px solid rgba(0,0,0,0.06);
+        box-shadow: 0 0 18px rgba(0,0,0,0.03);
+        z-index: 1035;
+    }
+
+    /* ajustar quando tiver navbar fixa no topo: empurra o sidebar para baixo */
+    @media (min-width: 0) {
+        .sidebar { top: var(--navbar-height); height: calc(100vh - var(--navbar-height)); }
+    }
+
+    /* Links */
+    .sidebar .nav-link {
+        color: #495057;
+        padding: .6rem .75rem;
+        border-radius: .375rem;
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+    }
+    .sidebar .nav-link:hover {
+        background: rgba(0,0,0,0.06);
+        color: #0d6efd;
+    }
+
+    /* active visual (you can set class 'active' server-side when rendering) */
+    .sidebar .nav-link.active {
+        background: #0d6efd;
+        color: #fff;
+    }
+
+    /* responsividade: transformar em off-canvas em telas pequenas */
+    @media (max-width: 991.98px) {
+        .sidebar { transform: translateX(-100%); transition: transform .2s ease-in-out; }
+        body.sidebar-open .sidebar { transform: translateX(0); }
+    }
+
+    /* garantir que o conteúdo principal não fique por baixo do sidebar em desktop */
+    .main-content { margin-left: var(--sidebar-width); }
+</style>

@@ -1,0 +1,54 @@
+<section class="py-5 bg-light min-vh-100">
+  <div class="container">
+    {{#if produto}}
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8">
+          <div class="card shadow-sm mb-3">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                  <h4 class="mb-0">{{produto.nome}}</h4>
+                  <small class="text-muted">Produto</small>
+                </div>
+                <div class="text-end">
+                  <a href="/produto/editar/{{produto.id}}" class="btn btn-sm btn-outline-primary me-2">Editar</a>
+                  <form action="/produto/deletar/{{produto.id}}" method="POST" class="d-inline" onsubmit="return confirm('Confirma exclusão do produto?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Excluir</button>
+                  </form>
+                </div>
+              </div>
+
+              {{#if produto.imagem}}
+                <div class="mb-3 text-center">
+                  <img src="/imagens/{{produto.imagem}}" alt="{{produto.nome}}" class="img-fluid" style="max-height:200px;">
+                </div>
+              {{/if}}
+
+              <dl class="row">
+                <dt class="col-sm-3">Descrição</dt>
+                <dd class="col-sm-9">{{produto.descricao}}</dd>
+
+                <dt class="col-sm-3">Quantidade</dt>
+                <dd class="col-sm-9">{{produto.quantidade}}</dd>
+
+                <dt class="col-sm-3">Estoque</dt>
+                <dd class="col-sm-9">{{produto.estoque}}</dd>
+
+                <dt class="col-sm-3">Valor</dt>
+                <dd class="col-sm-9">R$ {{produto.valor}}</dd>
+
+                <dt class="col-sm-3">Fornecedor</dt>
+                <dd class="col-sm-9">{{fornecedor.nome}}</dd>
+              </dl>
+
+              <a href="/produto/produtos" class="btn btn-outline-secondary btn-sm">Voltar à lista</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {{else}}
+      <div class="alert alert-warning">Produto não encontrado.</div>
+      <a href="/produto/produtos" class="btn btn-outline-primary btn-sm">Voltar</a>
+    {{/if}}
+  </div>
+</section>

@@ -1,0 +1,54 @@
+<section class="py-5 bg-light min-vh-10">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h3 class="mb-0">Clientes</h3>
+        <small class="text-muted">Lista de clientes cadastrados</small>
+      </div>
+
+      <div>
+        <a href="/cliente/cadastrar" class="btn btn-primary">Novo cliente</a>
+      </div>
+    </div>
+
+    {{#if hasMensagem}}
+      <div class="alert alert-warning" role="alert">{{{mensagem}}}</div>
+    {{/if}}
+
+    {{#if clientes}}
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nome</th>
+              <th>Email</th>
+              <th>Telefone</th>
+              <th class="text-end">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each clientes}}
+              <tr>
+                <td>{{this.id}}</td>
+                <td>{{this.nome}}</td>
+                <td>{{this.email}}</td>
+                <td>{{this.telefone}}</td>
+                <td class="text-end">
+                  <a href="/cliente/{{this.id}}" class="btn btn-sm btn-outline-secondary">Ver</a>
+                  <a href="/cliente/editar/{{this.id}}" class="btn btn-sm btn-outline-primary">Editar</a>
+                  <form action="/cliente/deletar/{{this.id}}" method="POST" class="d-inline" onsubmit="return confirm('Confirma exclusão do cliente?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Deletar</button>
+                  </form>
+                </td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    {{else}}
+      <div class="alert alert-info">Nenhum cliente encontrado.</div>
+    {{/if}}
+
+  </div>
+</section>
